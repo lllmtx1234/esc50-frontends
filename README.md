@@ -7,7 +7,7 @@ additional references: linear classifiers on the same features, and a frozen
 *and* more robust when the training budget is small and the recording
 conditions shift (additive noise, reverberation).
 
-**Course:** CPS 5801 (Machine Learning / AI), Wenzhou-Kean University, Fall 2026.
+**Course:** CPS 5801 (Adv Artfcl Intell), Wenzhou-Kean University, Fall 2026.
 **Author:** Fan Yuhang (student ID 1619060).
 **Reproducibility package for:** *CPS 5801 Research Progress and Experiment Log
 (19 Nov 2026)*.
