@@ -1,0 +1,319 @@
+[mel] fold1 epoch 1/30 val_loss=3.3728 best=3.3728 bad=0
+[mel] fold1 epoch 2/30 val_loss=3.0558 best=3.0558 bad=0
+[mel] fold1 epoch 3/30 val_loss=2.8991 best=2.8991 bad=0
+[mel] fold1 epoch 4/30 val_loss=2.7092 best=2.7092 bad=0
+[mel] fold1 epoch 5/30 val_loss=2.5961 best=2.5961 bad=0
+[mel] fold1 epoch 6/30 val_loss=2.3816 best=2.3816 bad=0
+[mel] fold1 epoch 7/30 val_loss=2.2870 best=2.2870 bad=0
+[mel] fold1 epoch 8/30 val_loss=2.1766 best=2.1766 bad=0
+[mel] fold1 epoch 9/30 val_loss=2.1820 best=2.1766 bad=1
+[mel] fold1 epoch 10/30 val_loss=2.7513 best=2.1766 bad=2
+[mel] fold1 epoch 11/30 val_loss=2.0254 best=2.0254 bad=0
+[mel] fold1 epoch 12/30 val_loss=2.1528 best=2.0254 bad=1
+[mel] fold1 epoch 13/30 val_loss=2.0762 best=2.0254 bad=2
+[mel] fold1 epoch 14/30 val_loss=1.8764 best=1.8764 bad=0
+[mel] fold1 epoch 15/30 val_loss=1.7395 best=1.7395 bad=0
+[mel] fold1 epoch 16/30 val_loss=1.9161 best=1.7395 bad=1
+[mel] fold1 epoch 17/30 val_loss=1.7529 best=1.7395 bad=2
+[mel] fold1 epoch 18/30 val_loss=1.7944 best=1.7395 bad=3
+[mel] fold1 epoch 19/30 val_loss=1.6247 best=1.6247 bad=0
+[mel] fold1 epoch 20/30 val_loss=1.8086 best=1.6247 bad=1
+[mel] fold1 epoch 21/30 val_loss=1.6987 best=1.6247 bad=2
+[mel] fold1 epoch 22/30 val_loss=2.0569 best=1.6247 bad=3
+[mel] fold1 epoch 23/30 val_loss=1.9301 best=1.6247 bad=4
+[mel][clean] fold1 测试准确率: 52.2%
+[mel][snr10dB] fold1 测试准确率: 10.5%
+[mel][snr0dB] fold1 测试准确率: 3.0%
+[mel][snr-5dB] fold1 测试准确率: 2.2%
+[mel][rir] fold1 测试准确率: 26.8%
+[mel] fold2 epoch 1/30 val_loss=3.3809 best=3.3809 bad=0
+[mel] fold2 epoch 2/30 val_loss=3.0889 best=3.0889 bad=0
+[mel] fold2 epoch 3/30 val_loss=2.8778 best=2.8778 bad=0
+[mel] fold2 epoch 4/30 val_loss=2.6813 best=2.6813 bad=0
+[mel] fold2 epoch 5/30 val_loss=2.6003 best=2.6003 bad=0
+[mel] fold2 epoch 6/30 val_loss=2.4135 best=2.4135 bad=0
+[mel] fold2 epoch 7/30 val_loss=2.3949 best=2.3949 bad=0
+[mel] fold2 epoch 8/30 val_loss=2.2925 best=2.2925 bad=0
+[mel] fold2 epoch 9/30 val_loss=2.2874 best=2.2874 bad=0
+[mel] fold2 epoch 10/30 val_loss=2.0917 best=2.0917 bad=0
+[mel] fold2 epoch 11/30 val_loss=2.0024 best=2.0024 bad=0
+[mel] fold2 epoch 12/30 val_loss=2.0127 best=2.0024 bad=1
+[mel] fold2 epoch 13/30 val_loss=2.1093 best=2.0024 bad=2
+[mel] fold2 epoch 14/30 val_loss=1.8002 best=1.8002 bad=0
+[mel] fold2 epoch 15/30 val_loss=1.8345 best=1.8002 bad=1
+[mel] fold2 epoch 16/30 val_loss=2.0187 best=1.8002 bad=2
+[mel] fold2 epoch 17/30 val_loss=1.8045 best=1.8002 bad=3
+[mel] fold2 epoch 18/30 val_loss=1.8283 best=1.8002 bad=4
+[mel][clean] fold2 测试准确率: 46.0%
+[mel][snr10dB] fold2 测试准确率: 9.8%
+[mel][snr0dB] fold2 测试准确率: 3.2%
+[mel][snr-5dB] fold2 测试准确率: 2.0%
+[mel][rir] fold2 测试准确率: 23.2%
+[mel] fold3 epoch 1/30 val_loss=3.3829 best=3.3829 bad=0
+[mel] fold3 epoch 2/30 val_loss=3.0527 best=3.0527 bad=0
+[mel] fold3 epoch 3/30 val_loss=2.8328 best=2.8328 bad=0
+[mel] fold3 epoch 4/30 val_loss=2.6978 best=2.6978 bad=0
+[mel] fold3 epoch 5/30 val_loss=2.5160 best=2.5160 bad=0
+[mel] fold3 epoch 6/30 val_loss=2.5015 best=2.5015 bad=0
+[mel] fold3 epoch 7/30 val_loss=2.3170 best=2.3170 bad=0
+[mel] fold3 epoch 8/30 val_loss=2.3983 best=2.3170 bad=1
+[mel] fold3 epoch 9/30 val_loss=2.3171 best=2.3170 bad=2
+[mel] fold3 epoch 10/30 val_loss=2.0881 best=2.0881 bad=0
+[mel] fold3 epoch 11/30 val_loss=2.0129 best=2.0129 bad=0
+[mel] fold3 epoch 12/30 val_loss=1.9780 best=1.9780 bad=0
+[mel] fold3 epoch 13/30 val_loss=1.8433 best=1.8433 bad=0
+[mel] fold3 epoch 14/30 val_loss=2.0060 best=1.8433 bad=1
+[mel] fold3 epoch 15/30 val_loss=1.9023 best=1.8433 bad=2
+[mel] fold3 epoch 16/30 val_loss=1.8993 best=1.8433 bad=3
+[mel] fold3 epoch 17/30 val_loss=1.8362 best=1.8362 bad=0
+[mel] fold3 epoch 18/30 val_loss=1.9263 best=1.8362 bad=1
+[mel] fold3 epoch 19/30 val_loss=1.7803 best=1.7803 bad=0
+[mel] fold3 epoch 20/30 val_loss=1.9342 best=1.7803 bad=1
+[mel] fold3 epoch 21/30 val_loss=1.9995 best=1.7803 bad=2
+[mel] fold3 epoch 22/30 val_loss=1.7262 best=1.7262 bad=0
+[mel] fold3 epoch 23/30 val_loss=1.6286 best=1.6286 bad=0
+[mel] fold3 epoch 24/30 val_loss=1.8072 best=1.6286 bad=1
+[mel] fold3 epoch 25/30 val_loss=1.7397 best=1.6286 bad=2
+[mel] fold3 epoch 26/30 val_loss=1.8839 best=1.6286 bad=3
+[mel] fold3 epoch 27/30 val_loss=1.3649 best=1.3649 bad=0
+[mel] fold3 epoch 28/30 val_loss=1.4619 best=1.3649 bad=1
+[mel] fold3 epoch 29/30 val_loss=1.3379 best=1.3379 bad=0
+[mel] fold3 epoch 30/30 val_loss=2.0986 best=1.3379 bad=1
+[mel][clean] fold3 测试准确率: 55.5%
+[mel][snr10dB] fold3 测试准确率: 14.0%
+[mel][snr0dB] fold3 测试准确率: 2.5%
+[mel][snr-5dB] fold3 测试准确率: 2.2%
+[mel][rir] fold3 测试准确率: 25.2%
+[mel] fold4 epoch 1/30 val_loss=3.3922 best=3.3922 bad=0
+[mel] fold4 epoch 2/30 val_loss=3.0225 best=3.0225 bad=0
+[mel] fold4 epoch 3/30 val_loss=2.8142 best=2.8142 bad=0
+[mel] fold4 epoch 4/30 val_loss=2.8967 best=2.8142 bad=1
+[mel] fold4 epoch 5/30 val_loss=2.5441 best=2.5441 bad=0
+[mel] fold4 epoch 6/30 val_loss=2.5134 best=2.5134 bad=0
+[mel] fold4 epoch 7/30 val_loss=2.4320 best=2.4320 bad=0
+[mel] fold4 epoch 8/30 val_loss=2.3611 best=2.3611 bad=0
+[mel] fold4 epoch 9/30 val_loss=2.2725 best=2.2725 bad=0
+[mel] fold4 epoch 10/30 val_loss=2.2329 best=2.2329 bad=0
+[mel] fold4 epoch 11/30 val_loss=2.0756 best=2.0756 bad=0
+[mel] fold4 epoch 12/30 val_loss=2.1258 best=2.0756 bad=1
+[mel] fold4 epoch 13/30 val_loss=2.3198 best=2.0756 bad=2
+[mel] fold4 epoch 14/30 val_loss=1.9886 best=1.9886 bad=0
+[mel] fold4 epoch 15/30 val_loss=1.8673 best=1.8673 bad=0
+[mel] fold4 epoch 16/30 val_loss=1.9879 best=1.8673 bad=1
+[mel] fold4 epoch 17/30 val_loss=1.8982 best=1.8673 bad=2
+[mel] fold4 epoch 18/30 val_loss=1.8604 best=1.8604 bad=0
+[mel] fold4 epoch 19/30 val_loss=1.7833 best=1.7833 bad=0
+[mel] fold4 epoch 20/30 val_loss=2.0164 best=1.7833 bad=1
+[mel] fold4 epoch 21/30 val_loss=1.6211 best=1.6211 bad=0
+[mel] fold4 epoch 22/30 val_loss=1.7041 best=1.6211 bad=1
+[mel] fold4 epoch 23/30 val_loss=1.8663 best=1.6211 bad=2
+[mel] fold4 epoch 24/30 val_loss=1.9454 best=1.6211 bad=3
+[mel] fold4 epoch 25/30 val_loss=1.6665 best=1.6211 bad=4
+[mel][clean] fold4 测试准确率: 52.5%
+[mel][snr10dB] fold4 测试准确率: 9.0%
+[mel][snr0dB] fold4 测试准确率: 3.0%
+[mel][snr-5dB] fold4 测试准确率: 2.0%
+[mel][rir] fold4 测试准确率: 24.0%
+[mel] fold5 epoch 1/30 val_loss=3.3553 best=3.3553 bad=0
+[mel] fold5 epoch 2/30 val_loss=3.0882 best=3.0882 bad=0
+[mel] fold5 epoch 3/30 val_loss=2.8395 best=2.8395 bad=0
+[mel] fold5 epoch 4/30 val_loss=2.8439 best=2.8395 bad=1
+[mel] fold5 epoch 5/30 val_loss=2.5577 best=2.5577 bad=0
+[mel] fold5 epoch 6/30 val_loss=2.3285 best=2.3285 bad=0
+[mel] fold5 epoch 7/30 val_loss=2.4066 best=2.3285 bad=1
+[mel] fold5 epoch 8/30 val_loss=2.2546 best=2.2546 bad=0
+[mel] fold5 epoch 9/30 val_loss=2.2446 best=2.2446 bad=0
+[mel] fold5 epoch 10/30 val_loss=2.3662 best=2.2446 bad=1
+[mel] fold5 epoch 11/30 val_loss=2.0441 best=2.0441 bad=0
+[mel] fold5 epoch 12/30 val_loss=2.1644 best=2.0441 bad=1
+[mel] fold5 epoch 13/30 val_loss=2.0057 best=2.0057 bad=0
+[mel] fold5 epoch 14/30 val_loss=1.8608 best=1.8608 bad=0
+[mel] fold5 epoch 15/30 val_loss=1.7683 best=1.7683 bad=0
+[mel] fold5 epoch 16/30 val_loss=1.6903 best=1.6903 bad=0
+[mel] fold5 epoch 17/30 val_loss=1.9238 best=1.6903 bad=1
+[mel] fold5 epoch 18/30 val_loss=1.8105 best=1.6903 bad=2
+[mel] fold5 epoch 19/30 val_loss=1.5994 best=1.5994 bad=0
+[mel] fold5 epoch 20/30 val_loss=1.5721 best=1.5721 bad=0
+[mel] fold5 epoch 21/30 val_loss=1.5440 best=1.5440 bad=0
+[mel] fold5 epoch 22/30 val_loss=1.5590 best=1.5440 bad=1
+[mel] fold5 epoch 23/30 val_loss=1.7173 best=1.5440 bad=2
+[mel] fold5 epoch 24/30 val_loss=2.0139 best=1.5440 bad=3
+[mel] fold5 epoch 25/30 val_loss=1.8358 best=1.5440 bad=4
+[mel][clean] fold5 测试准确率: 51.5%
+[mel][snr10dB] fold5 测试准确率: 9.8%
+[mel][snr0dB] fold5 测试准确率: 3.5%
+[mel][snr-5dB] fold5 测试准确率: 3.0%
+[mel][rir] fold5 测试准确率: 25.0%
+[mel + CNN clean] 五折均值±标准差: 51.6% ± 3.1%
+[mel + CNN snr10dB] 五折均值±标准差: 10.6% ± 1.8%
+[mel + CNN snr0dB] 五折均值±标准差: 3.0% ± 0.3%
+[mel + CNN snr-5dB] 五折均值±标准差: 2.3% ± 0.4%
+[mel + CNN rir] 五折均值±标准差: 24.9% ± 1.2%
+[mfcc] fold1 epoch 1/30 val_loss=3.3879 best=3.3879 bad=0
+[mfcc] fold1 epoch 2/30 val_loss=2.7616 best=2.7616 bad=0
+[mfcc] fold1 epoch 3/30 val_loss=2.5429 best=2.5429 bad=0
+[mfcc] fold1 epoch 4/30 val_loss=2.3681 best=2.3681 bad=0
+[mfcc] fold1 epoch 5/30 val_loss=2.2439 best=2.2439 bad=0
+[mfcc] fold1 epoch 6/30 val_loss=2.0079 best=2.0079 bad=0
+[mfcc] fold1 epoch 7/30 val_loss=1.9063 best=1.9063 bad=0
+[mfcc] fold1 epoch 8/30 val_loss=2.1466 best=1.9063 bad=1
+[mfcc] fold1 epoch 9/30 val_loss=1.8617 best=1.8617 bad=0
+[mfcc] fold1 epoch 10/30 val_loss=1.8939 best=1.8617 bad=1
+[mfcc] fold1 epoch 11/30 val_loss=1.7128 best=1.7128 bad=0
+[mfcc] fold1 epoch 12/30 val_loss=1.7764 best=1.7128 bad=1
+[mfcc] fold1 epoch 13/30 val_loss=1.7739 best=1.7128 bad=2
+[mfcc] fold1 epoch 14/30 val_loss=1.7269 best=1.7128 bad=3
+[mfcc] fold1 epoch 15/30 val_loss=1.6262 best=1.6262 bad=0
+[mfcc] fold1 epoch 16/30 val_loss=1.5627 best=1.5627 bad=0
+[mfcc] fold1 epoch 17/30 val_loss=1.4946 best=1.4946 bad=0
+[mfcc] fold1 epoch 18/30 val_loss=1.4589 best=1.4589 bad=0
+[mfcc] fold1 epoch 19/30 val_loss=1.6151 best=1.4589 bad=1
+[mfcc] fold1 epoch 20/30 val_loss=1.8301 best=1.4589 bad=2
+[mfcc] fold1 epoch 21/30 val_loss=1.6453 best=1.4589 bad=3
+[mfcc] fold1 epoch 22/30 val_loss=1.3295 best=1.3295 bad=0
+[mfcc] fold1 epoch 23/30 val_loss=1.5491 best=1.3295 bad=1
+[mfcc] fold1 epoch 24/30 val_loss=1.3102 best=1.3102 bad=0
+[mfcc] fold1 epoch 25/30 val_loss=1.3801 best=1.3102 bad=1
+[mfcc] fold1 epoch 26/30 val_loss=1.9064 best=1.3102 bad=2
+[mfcc] fold1 epoch 27/30 val_loss=2.2442 best=1.3102 bad=3
+[mfcc] fold1 epoch 28/30 val_loss=1.3644 best=1.3102 bad=4
+[mfcc][clean] fold1 测试准确率: 56.0%
+[mfcc][snr10dB] fold1 测试准确率: 3.8%
+[mfcc][snr0dB] fold1 测试准确率: 3.8%
+[mfcc][snr-5dB] fold1 测试准确率: 3.5%
+[mfcc][rir] fold1 测试准确率: 3.8%
+[mfcc] fold2 epoch 1/30 val_loss=3.4281 best=3.4281 bad=0
+[mfcc] fold2 epoch 2/30 val_loss=2.8297 best=2.8297 bad=0
+[mfcc] fold2 epoch 3/30 val_loss=2.5781 best=2.5781 bad=0
+[mfcc] fold2 epoch 4/30 val_loss=2.3883 best=2.3883 bad=0
+[mfcc] fold2 epoch 5/30 val_loss=2.1900 best=2.1900 bad=0
+[mfcc] fold2 epoch 6/30 val_loss=2.0255 best=2.0255 bad=0
+[mfcc] fold2 epoch 7/30 val_loss=1.9362 best=1.9362 bad=0
+[mfcc] fold2 epoch 8/30 val_loss=2.0948 best=1.9362 bad=1
+[mfcc] fold2 epoch 9/30 val_loss=1.9017 best=1.9017 bad=0
+[mfcc] fold2 epoch 10/30 val_loss=1.6874 best=1.6874 bad=0
+[mfcc] fold2 epoch 11/30 val_loss=1.6410 best=1.6410 bad=0
+[mfcc] fold2 epoch 12/30 val_loss=1.9973 best=1.6410 bad=1
+[mfcc] fold2 epoch 13/30 val_loss=1.7044 best=1.6410 bad=2
+[mfcc] fold2 epoch 14/30 val_loss=2.1484 best=1.6410 bad=3
+[mfcc] fold2 epoch 15/30 val_loss=1.6426 best=1.6410 bad=4
+[mfcc] fold2 epoch 16/30 val_loss=1.6260 best=1.6260 bad=0
+[mfcc] fold2 epoch 17/30 val_loss=1.5464 best=1.5464 bad=0
+[mfcc] fold2 epoch 18/30 val_loss=1.4203 best=1.4203 bad=0
+[mfcc] fold2 epoch 19/30 val_loss=1.4708 best=1.4203 bad=1
+[mfcc] fold2 epoch 20/30 val_loss=1.4906 best=1.4203 bad=2
+[mfcc] fold2 epoch 21/30 val_loss=1.4365 best=1.4203 bad=3
+[mfcc] fold2 epoch 22/30 val_loss=1.2921 best=1.2921 bad=0
+[mfcc] fold2 epoch 23/30 val_loss=1.3369 best=1.2921 bad=1
+[mfcc] fold2 epoch 24/30 val_loss=1.4016 best=1.2921 bad=2
+[mfcc] fold2 epoch 25/30 val_loss=1.4834 best=1.2921 bad=3
+[mfcc] fold2 epoch 26/30 val_loss=1.4288 best=1.2921 bad=4
+[mfcc][clean] fold2 测试准确率: 52.0%
+[mfcc][snr10dB] fold2 测试准确率: 6.0%
+[mfcc][snr0dB] fold2 测试准确率: 5.8%
+[mfcc][snr-5dB] fold2 测试准确率: 6.0%
+[mfcc][rir] fold2 测试准确率: 5.2%
+[mfcc] fold3 epoch 1/30 val_loss=3.4279 best=3.4279 bad=0
+[mfcc] fold3 epoch 2/30 val_loss=2.8088 best=2.8088 bad=0
+[mfcc] fold3 epoch 3/30 val_loss=2.6019 best=2.6019 bad=0
+[mfcc] fold3 epoch 4/30 val_loss=2.3435 best=2.3435 bad=0
+[mfcc] fold3 epoch 5/30 val_loss=2.1365 best=2.1365 bad=0
+[mfcc] fold3 epoch 6/30 val_loss=2.0938 best=2.0938 bad=0
+[mfcc] fold3 epoch 7/30 val_loss=1.9526 best=1.9526 bad=0
+[mfcc] fold3 epoch 8/30 val_loss=1.9613 best=1.9526 bad=1
+[mfcc] fold3 epoch 9/30 val_loss=1.8755 best=1.8755 bad=0
+[mfcc] fold3 epoch 10/30 val_loss=1.8978 best=1.8755 bad=1
+[mfcc] fold3 epoch 11/30 val_loss=1.6493 best=1.6493 bad=0
+[mfcc] fold3 epoch 12/30 val_loss=1.6971 best=1.6493 bad=1
+[mfcc] fold3 epoch 13/30 val_loss=1.5386 best=1.5386 bad=0
+[mfcc] fold3 epoch 14/30 val_loss=1.8761 best=1.5386 bad=1
+[mfcc] fold3 epoch 15/30 val_loss=1.7702 best=1.5386 bad=2
+[mfcc] fold3 epoch 16/30 val_loss=1.9484 best=1.5386 bad=3
+[mfcc] fold3 epoch 17/30 val_loss=1.4605 best=1.4605 bad=0
+[mfcc] fold3 epoch 18/30 val_loss=1.5326 best=1.4605 bad=1
+[mfcc] fold3 epoch 19/30 val_loss=1.6674 best=1.4605 bad=2
+[mfcc] fold3 epoch 20/30 val_loss=1.6895 best=1.4605 bad=3
+[mfcc] fold3 epoch 21/30 val_loss=1.5305 best=1.4605 bad=4
+[mfcc] fold3 epoch 22/30 val_loss=1.4419 best=1.4419 bad=0
+[mfcc] fold3 epoch 23/30 val_loss=1.4446 best=1.4419 bad=1
+[mfcc] fold3 epoch 24/30 val_loss=1.3815 best=1.3815 bad=0
+[mfcc] fold3 epoch 25/30 val_loss=1.3988 best=1.3815 bad=1
+[mfcc] fold3 epoch 26/30 val_loss=1.4870 best=1.3815 bad=2
+[mfcc] fold3 epoch 27/30 val_loss=1.4344 best=1.3815 bad=3
+[mfcc] fold3 epoch 28/30 val_loss=1.5779 best=1.3815 bad=4
+[mfcc][clean] fold3 测试准确率: 54.2%
+[mfcc][snr10dB] fold3 测试准确率: 4.8%
+[mfcc][snr0dB] fold3 测试准确率: 4.5%
+[mfcc][snr-5dB] fold3 测试准确率: 4.2%
+[mfcc][rir] fold3 测试准确率: 4.0%
+[mfcc] fold4 epoch 1/30 val_loss=3.5166 best=3.5166 bad=0
+[mfcc] fold4 epoch 2/30 val_loss=2.8808 best=2.8808 bad=0
+[mfcc] fold4 epoch 3/30 val_loss=2.6223 best=2.6223 bad=0
+[mfcc] fold4 epoch 4/30 val_loss=2.4440 best=2.4440 bad=0
+[mfcc] fold4 epoch 5/30 val_loss=2.2592 best=2.2592 bad=0
+[mfcc] fold4 epoch 6/30 val_loss=2.1809 best=2.1809 bad=0
+[mfcc] fold4 epoch 7/30 val_loss=2.1214 best=2.1214 bad=0
+[mfcc] fold4 epoch 8/30 val_loss=1.9121 best=1.9121 bad=0
+[mfcc] fold4 epoch 9/30 val_loss=1.8991 best=1.8991 bad=0
+[mfcc] fold4 epoch 10/30 val_loss=1.8586 best=1.8586 bad=0
+[mfcc] fold4 epoch 11/30 val_loss=1.7624 best=1.7624 bad=0
+[mfcc] fold4 epoch 12/30 val_loss=1.7194 best=1.7194 bad=0
+[mfcc] fold4 epoch 13/30 val_loss=1.6956 best=1.6956 bad=0
+[mfcc] fold4 epoch 14/30 val_loss=1.8641 best=1.6956 bad=1
+[mfcc] fold4 epoch 15/30 val_loss=1.8883 best=1.6956 bad=2
+[mfcc] fold4 epoch 16/30 val_loss=1.5840 best=1.5840 bad=0
+[mfcc] fold4 epoch 17/30 val_loss=1.8495 best=1.5840 bad=1
+[mfcc] fold4 epoch 18/30 val_loss=1.8667 best=1.5840 bad=2
+[mfcc] fold4 epoch 19/30 val_loss=1.7475 best=1.5840 bad=3
+[mfcc] fold4 epoch 20/30 val_loss=1.5208 best=1.5208 bad=0
+[mfcc] fold4 epoch 21/30 val_loss=1.3112 best=1.3112 bad=0
+[mfcc] fold4 epoch 22/30 val_loss=1.4856 best=1.3112 bad=1
+[mfcc] fold4 epoch 23/30 val_loss=1.5553 best=1.3112 bad=2
+[mfcc] fold4 epoch 24/30 val_loss=1.9018 best=1.3112 bad=3
+[mfcc] fold4 epoch 25/30 val_loss=1.4283 best=1.3112 bad=4
+[mfcc][clean] fold4 测试准确率: 61.5%
+[mfcc][snr10dB] fold4 测试准确率: 5.2%
+[mfcc][snr0dB] fold4 测试准确率: 4.8%
+[mfcc][snr-5dB] fold4 测试准确率: 4.8%
+[mfcc][rir] fold4 测试准确率: 3.5%
+[mfcc] fold5 epoch 1/30 val_loss=3.4980 best=3.4980 bad=0
+[mfcc] fold5 epoch 2/30 val_loss=2.9016 best=2.9016 bad=0
+[mfcc] fold5 epoch 3/30 val_loss=2.5791 best=2.5791 bad=0
+[mfcc] fold5 epoch 4/30 val_loss=2.2807 best=2.2807 bad=0
+[mfcc] fold5 epoch 5/30 val_loss=2.1365 best=2.1365 bad=0
+[mfcc] fold5 epoch 6/30 val_loss=2.0513 best=2.0513 bad=0
+[mfcc] fold5 epoch 7/30 val_loss=1.9003 best=1.9003 bad=0
+[mfcc] fold5 epoch 8/30 val_loss=1.8559 best=1.8559 bad=0
+[mfcc] fold5 epoch 9/30 val_loss=1.7426 best=1.7426 bad=0
+[mfcc] fold5 epoch 10/30 val_loss=1.9457 best=1.7426 bad=1
+[mfcc] fold5 epoch 11/30 val_loss=1.6482 best=1.6482 bad=0
+[mfcc] fold5 epoch 12/30 val_loss=1.6270 best=1.6270 bad=0
+[mfcc] fold5 epoch 13/30 val_loss=1.4842 best=1.4842 bad=0
+[mfcc] fold5 epoch 14/30 val_loss=1.8024 best=1.4842 bad=1
+[mfcc] fold5 epoch 15/30 val_loss=1.5179 best=1.4842 bad=2
+[mfcc] fold5 epoch 16/30 val_loss=1.4718 best=1.4718 bad=0
+[mfcc] fold5 epoch 17/30 val_loss=1.5692 best=1.4718 bad=1
+[mfcc] fold5 epoch 18/30 val_loss=1.3671 best=1.3671 bad=0
+[mfcc] fold5 epoch 19/30 val_loss=1.5907 best=1.3671 bad=1
+[mfcc] fold5 epoch 20/30 val_loss=1.4890 best=1.3671 bad=2
+[mfcc] fold5 epoch 21/30 val_loss=1.3936 best=1.3671 bad=3
+[mfcc] fold5 epoch 22/30 val_loss=1.4670 best=1.3671 bad=4
+[mfcc][clean] fold5 测试准确率: 51.7%
+[mfcc][snr10dB] fold5 测试准确率: 7.0%
+[mfcc][snr0dB] fold5 测试准确率: 7.5%
+[mfcc][snr-5dB] fold5 测试准确率: 7.0%
+[mfcc][rir] fold5 测试准确率: 5.2%
+[mfcc + CNN clean] 五折均值±标准差: 55.1% ± 3.6%
+[mfcc + CNN snr10dB] 五折均值±标准差: 5.4% ± 1.1%
+[mfcc + CNN snr0dB] 五折均值±标准差: 5.3% ± 1.3%
+[mfcc + CNN snr-5dB] 五折均值±标准差: 5.1% ± 1.3%
+[mfcc + CNN rir] 五折均值±标准差: 4.3% ± 0.8%
+[mel + CNN] snr10dB ΔAcc vs clean: -41.0 pp (clean 51.6% -> 10.6%)
+[mel + CNN] snr0dB ΔAcc vs clean: -48.5 pp (clean 51.6% -> 3.0%)
+[mel + CNN] snr-5dB ΔAcc vs clean: -49.3 pp (clean 51.6% -> 2.3%)
+[mel + CNN] rir ΔAcc vs clean: -26.7 pp (clean 51.6% -> 24.9%)
+[mfcc + CNN] snr10dB ΔAcc vs clean: -49.7 pp (clean 55.1% -> 5.4%)
+[mfcc + CNN] snr0dB ΔAcc vs clean: -49.8 pp (clean 55.1% -> 5.3%)
+[mfcc + CNN] snr-5dB ΔAcc vs clean: -50.0 pp (clean 55.1% -> 5.1%)
+[mfcc + CNN] rir ΔAcc vs clean: -50.7 pp (clean 55.1% -> 4.3%)
+第15天完成！

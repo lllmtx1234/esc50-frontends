@@ -1,0 +1,13 @@
+run_id,pipeline,script,command,log_file,reported_in
+E01,mel_cnn + mfcc_cnn 5-fold,src/03_fivefold/fivefold_cnn.py,python src/03_fivefold/fivefold_cnn.py,logs/run_fivefold_cnn.txt,Report Table 3; Figures 1-2
+E02,yamnet_mlp 5-fold,src/03_fivefold/fivefold_yamnet.py,python src/03_fivefold/fivefold_yamnet.py,logs/run_fivefold_yamnet.txt,Report Table 3
+E03,LR baselines,src/02_model/baselines.py,python src/06_metrics_figures/final_metrics.py lr,logs/metrics_summary.txt,Report Table 3
+E04,learning curve 10/25/50/100%,src/04_analysis/learning_curve.py,python src/04_analysis/learning_curve.py,logs/run_learning_curve.txt,Report Table 4 (data efficiency)
+E05,robustness log-mel,src/05_perturbation/robustness_mel.py,python src/05_perturbation/robustness_mel.py,logs/run_robustness_mel.txt,Report Table 4; Figure 4
+E06,robustness MFCC,src/05_perturbation/robustness_mfcc.py,python src/05_perturbation/robustness_mfcc.py,logs/run_robustness_mfcc.txt,Report Table 4; Figure 4
+E07,per-class F1 + ECE,src/04_analysis/per_class_metrics.py,python src/04_analysis/per_class_metrics.py,logs/run_per_class_metrics.txt,Report Table 5; Figure 3
+E08,cost profile,src/04_analysis/cost_profile.py,python src/04_analysis/cost_profile.py,logs/run_cost_profile.txt,Report Table 2
+E09,consolidated metrics + paired t-test,src/06_metrics_figures/final_metrics.py,python src/06_metrics_figures/final_metrics.py report,logs/metrics_summary.txt,Report Tables 3-5; Figures 1-3
+E10,SNR / RIR audit,src/06_metrics_figures/final_metrics.py,python src/06_metrics_figures/final_metrics.py perturb,results/perturb_audit.txt,Report Section 5 (perturbation protocol)
+E11,fail diagnosis,src/04_analysis/diagnose_folds.py,python src/04_analysis/diagnose_folds.py,logs/diagnose_output.txt,Report Section 6.2
+E12,MFCC fold probe,src/04_analysis/probe_mfcc.py,python src/04_analysis/probe_mfcc.py,logs/probe_output.txt,Report Section 6.2

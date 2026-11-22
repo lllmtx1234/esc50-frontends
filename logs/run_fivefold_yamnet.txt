@@ -1,0 +1,109 @@
+YAMNet fold1 epoch 1/30 val_loss=2.5265 best=2.5265 bad=0
+YAMNet fold1 epoch 2/30 val_loss=1.5356 best=1.5356 bad=0
+YAMNet fold1 epoch 3/30 val_loss=1.3061 best=1.3061 bad=0
+YAMNet fold1 epoch 4/30 val_loss=1.0816 best=1.0816 bad=0
+YAMNet fold1 epoch 5/30 val_loss=1.0203 best=1.0203 bad=0
+YAMNet fold1 epoch 6/30 val_loss=0.9027 best=0.9027 bad=0
+YAMNet fold1 epoch 7/30 val_loss=0.8794 best=0.8794 bad=0
+YAMNet fold1 epoch 8/30 val_loss=0.8437 best=0.8437 bad=0
+YAMNet fold1 epoch 9/30 val_loss=0.8483 best=0.8437 bad=1
+YAMNet fold1 epoch 10/30 val_loss=0.8846 best=0.8437 bad=2
+YAMNet fold1 epoch 11/30 val_loss=0.8824 best=0.8437 bad=3
+YAMNet fold1 epoch 12/30 val_loss=0.8515 best=0.8437 bad=4
+YAMNet fold1 epoch 13/30 val_loss=0.7824 best=0.7824 bad=0
+YAMNet fold1 epoch 14/30 val_loss=0.7323 best=0.7323 bad=0
+YAMNet fold1 epoch 15/30 val_loss=0.7890 best=0.7323 bad=1
+YAMNet fold1 epoch 16/30 val_loss=0.7833 best=0.7323 bad=2
+YAMNet fold1 epoch 17/30 val_loss=0.8173 best=0.7323 bad=3
+YAMNet fold1 epoch 18/30 val_loss=0.7426 best=0.7323 bad=4
+YAMNet fold1 测试准确率: 77.2%
+YAMNet fold2 epoch 1/30 val_loss=2.4629 best=2.4629 bad=0
+YAMNet fold2 epoch 2/30 val_loss=1.4220 best=1.4220 bad=0
+YAMNet fold2 epoch 3/30 val_loss=1.1991 best=1.1991 bad=0
+YAMNet fold2 epoch 4/30 val_loss=1.0789 best=1.0789 bad=0
+YAMNet fold2 epoch 5/30 val_loss=0.9697 best=0.9697 bad=0
+YAMNet fold2 epoch 6/30 val_loss=0.9120 best=0.9120 bad=0
+YAMNet fold2 epoch 7/30 val_loss=0.9038 best=0.9038 bad=0
+YAMNet fold2 epoch 8/30 val_loss=0.8308 best=0.8308 bad=0
+YAMNet fold2 epoch 9/30 val_loss=0.8810 best=0.8308 bad=1
+YAMNet fold2 epoch 10/30 val_loss=0.7923 best=0.7923 bad=0
+YAMNet fold2 epoch 11/30 val_loss=0.7947 best=0.7923 bad=1
+YAMNet fold2 epoch 12/30 val_loss=0.7814 best=0.7814 bad=0
+YAMNet fold2 epoch 13/30 val_loss=0.7982 best=0.7814 bad=1
+YAMNet fold2 epoch 14/30 val_loss=0.7996 best=0.7814 bad=2
+YAMNet fold2 epoch 15/30 val_loss=0.7503 best=0.7503 bad=0
+YAMNet fold2 epoch 16/30 val_loss=0.7360 best=0.7360 bad=0
+YAMNet fold2 epoch 17/30 val_loss=0.7860 best=0.7360 bad=1
+YAMNet fold2 epoch 18/30 val_loss=0.8151 best=0.7360 bad=2
+YAMNet fold2 epoch 19/30 val_loss=0.7556 best=0.7360 bad=3
+YAMNet fold2 epoch 20/30 val_loss=0.7842 best=0.7360 bad=4
+YAMNet fold2 测试准确率: 81.8%
+YAMNet fold3 epoch 1/30 val_loss=2.4544 best=2.4544 bad=0
+YAMNet fold3 epoch 2/30 val_loss=1.4314 best=1.4314 bad=0
+YAMNet fold3 epoch 3/30 val_loss=1.1064 best=1.1064 bad=0
+YAMNet fold3 epoch 4/30 val_loss=0.9473 best=0.9473 bad=0
+YAMNet fold3 epoch 5/30 val_loss=0.8600 best=0.8600 bad=0
+YAMNet fold3 epoch 6/30 val_loss=0.8783 best=0.8600 bad=1
+YAMNet fold3 epoch 7/30 val_loss=0.8183 best=0.8183 bad=0
+YAMNet fold3 epoch 8/30 val_loss=0.7716 best=0.7716 bad=0
+YAMNet fold3 epoch 9/30 val_loss=0.7292 best=0.7292 bad=0
+YAMNet fold3 epoch 10/30 val_loss=0.7734 best=0.7292 bad=1
+YAMNet fold3 epoch 11/30 val_loss=0.7108 best=0.7108 bad=0
+YAMNet fold3 epoch 12/30 val_loss=0.7444 best=0.7108 bad=1
+YAMNet fold3 epoch 13/30 val_loss=0.7356 best=0.7108 bad=2
+YAMNet fold3 epoch 14/30 val_loss=0.6946 best=0.6946 bad=0
+YAMNet fold3 epoch 15/30 val_loss=0.6657 best=0.6657 bad=0
+YAMNet fold3 epoch 16/30 val_loss=0.6661 best=0.6657 bad=1
+YAMNet fold3 epoch 17/30 val_loss=0.7397 best=0.6657 bad=2
+YAMNet fold3 epoch 18/30 val_loss=0.7117 best=0.6657 bad=3
+YAMNet fold3 epoch 19/30 val_loss=0.7387 best=0.6657 bad=4
+YAMNet fold3 测试准确率: 78.0%
+YAMNet fold4 epoch 1/30 val_loss=2.5407 best=2.5407 bad=0
+YAMNet fold4 epoch 2/30 val_loss=1.4605 best=1.4605 bad=0
+YAMNet fold4 epoch 3/30 val_loss=1.1320 best=1.1320 bad=0
+YAMNet fold4 epoch 4/30 val_loss=0.9295 best=0.9295 bad=0
+YAMNet fold4 epoch 5/30 val_loss=0.8871 best=0.8871 bad=0
+YAMNet fold4 epoch 6/30 val_loss=0.7941 best=0.7941 bad=0
+YAMNet fold4 epoch 7/30 val_loss=0.8068 best=0.7941 bad=1
+YAMNet fold4 epoch 8/30 val_loss=0.7229 best=0.7229 bad=0
+YAMNet fold4 epoch 9/30 val_loss=0.7639 best=0.7229 bad=1
+YAMNet fold4 epoch 10/30 val_loss=0.7542 best=0.7229 bad=2
+YAMNet fold4 epoch 11/30 val_loss=0.7886 best=0.7229 bad=3
+YAMNet fold4 epoch 12/30 val_loss=0.7156 best=0.7156 bad=0
+YAMNet fold4 epoch 13/30 val_loss=0.6772 best=0.6772 bad=0
+YAMNet fold4 epoch 14/30 val_loss=0.6727 best=0.6727 bad=0
+YAMNet fold4 epoch 15/30 val_loss=0.6511 best=0.6511 bad=0
+YAMNet fold4 epoch 16/30 val_loss=0.6644 best=0.6511 bad=1
+YAMNet fold4 epoch 17/30 val_loss=0.7073 best=0.6511 bad=2
+YAMNet fold4 epoch 18/30 val_loss=0.6785 best=0.6511 bad=3
+YAMNet fold4 epoch 19/30 val_loss=0.7357 best=0.6511 bad=4
+YAMNet fold4 测试准确率: 82.8%
+YAMNet fold5 epoch 1/30 val_loss=2.4990 best=2.4990 bad=0
+YAMNet fold5 epoch 2/30 val_loss=1.4729 best=1.4729 bad=0
+YAMNet fold5 epoch 3/30 val_loss=1.0850 best=1.0850 bad=0
+YAMNet fold5 epoch 4/30 val_loss=0.9383 best=0.9383 bad=0
+YAMNet fold5 epoch 5/30 val_loss=0.8380 best=0.8380 bad=0
+YAMNet fold5 epoch 6/30 val_loss=0.8216 best=0.8216 bad=0
+YAMNet fold5 epoch 7/30 val_loss=0.7183 best=0.7183 bad=0
+YAMNet fold5 epoch 8/30 val_loss=0.6837 best=0.6837 bad=0
+YAMNet fold5 epoch 9/30 val_loss=0.6821 best=0.6821 bad=0
+YAMNet fold5 epoch 10/30 val_loss=0.7133 best=0.6821 bad=1
+YAMNet fold5 epoch 11/30 val_loss=0.6985 best=0.6821 bad=2
+YAMNet fold5 epoch 12/30 val_loss=0.6491 best=0.6491 bad=0
+YAMNet fold5 epoch 13/30 val_loss=0.6190 best=0.6190 bad=0
+YAMNet fold5 epoch 14/30 val_loss=0.6164 best=0.6164 bad=0
+YAMNet fold5 epoch 15/30 val_loss=0.5890 best=0.5890 bad=0
+YAMNet fold5 epoch 16/30 val_loss=0.6798 best=0.5890 bad=1
+YAMNet fold5 epoch 17/30 val_loss=0.6965 best=0.5890 bad=2
+YAMNet fold5 epoch 18/30 val_loss=0.6449 best=0.5890 bad=3
+YAMNet fold5 epoch 19/30 val_loss=0.6901 best=0.5890 bad=4
+YAMNet fold5 测试准确率: 84.5%
+[YAMNet + MLP] 五折准确率: 77.2% 81.8% 78.0% 82.8% 84.5%
+[YAMNet + MLP] 五折均值±标准差: 80.9% ± 2.8%
+LR(mfcc) fold1 测试准确率: 26.8%
+LR(mfcc) fold2 测试准确率: 26.2%
+LR(mfcc) fold3 测试准确率: 30.5%
+LR(mfcc) fold4 测试准确率: 31.5%
+LR(mfcc) fold5 测试准确率: 27.8%
+[逻辑回归(MFCC)] 五折均值±标准差: 28.5% ± 2.1%
+第12天完成！

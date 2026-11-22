@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+.env
+
+# data is not redistributed (ESC-50 licence); see data/README.md
+data/*
+!data/README.md
+
+# large caches / scratch outputs of the local working copy
+*.h5
+*.wav
+results/curves/local_*

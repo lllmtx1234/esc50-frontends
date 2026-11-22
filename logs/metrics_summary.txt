@@ -1,0 +1,47 @@
+=== Day18 汇总（协议与 day11 相同，五折，测试折不参与任何选择）===
+
+--- mel-CNN ---
+  逐折准确率: 52.2 46.0 55.5 52.5 51.5   （均值 51.6% ± 3.1%，总体标准差）
+  逐折 Macro-F1: 49.8 43.7 52.9 50.2 49.0   （均值 49.1%）
+  合并五折(2000条): Acc 51.5%  Macro-F1 50.4%  ECE 8.59% (10 bins)
+  best epoch（各折）: [19, 14, 29, 21, 21]
+  最易混淆 Top5: cat->rooster(14); breathing->crow(13); clapping->sea_waves(11); airplane->wind(10); rain->sea_waves(10)
+  安全相关类 F1: clock_alarm 79.0; coughing 57.1; dog 56.8; footsteps 51.4; glass_breaking 51.6; siren 50.0
+
+--- MFCC-CNN ---
+  逐折准确率: 56.0 52.0 54.2 61.5 51.7   （均值 55.1% ± 3.6%，总体标准差）
+  逐折 Macro-F1: 54.0 49.9 51.7 59.3 47.7   （均值 52.5%）
+  合并五折(2000条): Acc 55.1%  Macro-F1 54.4%  ECE 2.93% (10 bins)
+  best epoch（各折）: [24, 22, 24, 21, 18]
+  最易混淆 Top5: coughing->sneezing(16); sea_waves->rain(12); vacuum_cleaner->chainsaw(10); cow->car_horn(8); helicopter->thunderstorm(8)
+  安全相关类 F1: clock_alarm 84.0; coughing 49.2; dog 66.7; footsteps 50.0; glass_breaking 66.0; siren 63.2
+
+--- LR(mel) ---
+  逐折准确率: 26.2 23.2 27.5 28.2 26.5   （均值 26.3% ± 1.7%，总体标准差）
+  逐折 Macro-F1: 24.5 22.9 26.6 27.5 26.5   （均值 25.6%）
+  合并五折(2000条): Acc 26.4%  Macro-F1 26.0%  ECE 59.74% (10 bins)
+  best epoch（各折）: [0, 0, 0, 0, 0]
+  最易混淆 Top5: clock_alarm->crickets(10); helicopter->airplane(10); vacuum_cleaner->rain(10); can_opening->glass_breaking(7); insects->crickets(7)
+  安全相关类 F1: clock_alarm 32.8; coughing 26.9; dog 30.6; footsteps 8.0; glass_breaking 42.6; siren 23.7
+
+--- LR(MFCC) ---
+  逐折准确率: 26.8 26.2 30.5 31.5 27.8   （均值 28.5% ± 2.1%，总体标准差）
+  逐折 Macro-F1: 25.7 24.7 29.8 30.4 26.9   （均值 27.5%）
+  合并五折(2000条): Acc 28.5%  Macro-F1 28.3%  ECE 56.41% (10 bins)
+  best epoch（各折）: [0, 0, 0, 0, 0]
+  最易混淆 Top5: water_drops->crickets(10); clock_alarm->crickets(9); wind->helicopter(9); can_opening->glass_breaking(7); chirping_birds->clock_alarm(7)
+  安全相关类 F1: clock_alarm 31.4; coughing 26.9; dog 37.0; footsteps 10.7; glass_breaking 45.5; siren 37.1
+
+--- YAMNet+MLP ---
+  逐折准确率: 77.2 81.8 78.0 82.8 84.5   （均值 80.9% ± 2.8%，总体标准差）
+  逐折 Macro-F1: 78.5 81.7 78.0 82.5 84.3   （均值 81.0%）
+  合并五折(2000条): Acc 80.8%  Macro-F1 81.1%  ECE 2.98% (10 bins)
+  best epoch（各折）: [14, 16, 15, 15, 15]
+  最易混淆 Top5: can_opening->glass_breaking(8); coughing->sneezing(8); airplane->helicopter(7); washing_machine->engine(7); helicopter->airplane(6)
+  安全相关类 F1: clock_alarm 96.1; coughing 68.5; dog 93.3; footsteps 88.0; glass_breaking 64.7; siren 93.7
+
+=== 配对比较：MFCC-CNN vs mel-CNN（逐折配对）===
+  准确率: MFCC - mel = +0.038, +0.060, -0.013, +0.090, +0.002; mean +0.035, sd 0.042
+  paired t(4) = 1.902, p = 0.1299 (two-sided, scipy)
+  Macro-F1: MFCC - mel = +0.042, +0.062, -0.012, +0.091, -0.012; mean +0.034, sd 0.046
+  paired t(4) = 1.674, p = 0.1694 (two-sided, scipy)

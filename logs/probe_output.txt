@@ -1,0 +1,19 @@
+最匹配的参数组合（误差越小越匹配）：
+  误差     n_mels   htk    lifter   mel_norm
+    0.000      128   False        0   ortho
+    0.156      128    True        0   ortho
+    1.123       40    True       22   ortho
+    1.168       40   False       22   ortho
+    1.212       40   False       40   ortho
+    1.276       40    True       40   ortho
+
+细节（最优组合在每个文件上的 mean/std）：
+  1-100032-A-0                 npy mean=   -17.02 std=   105.85 | re mean=   -17.02 std=   105.85
+  1-100038-A-14                npy mean=   -13.58 std=    44.57 | re mean=   -13.58 std=    44.57
+  1-100210-A-36                npy mean=     1.87 std=    15.56 | re mean=     1.87 std=    15.56
+  1-100210-B-36                npy mean=     2.40 std=    15.18 | re mean=     2.40 std=    15.18
+  1-101296-A-19                npy mean=    -9.87 std=    81.01 | re mean=    -9.87 std=    81.01
+
+判定：若最优组合误差接近 0（且每文件 npy 与 re 的 mean/std 近似相等），该组合就是 day6 用的参数。
+若最优误差仍很大（> 0.5），说明 day6 还有别的处理（如逐 clip 除以能量、自定义 DCT），
+请把 day6 文件夹里 day6_batch_features.py 中提取 MFCC 的几行代码发给我。

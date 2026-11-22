@@ -1,0 +1,63 @@
+# Fixed protocol for the reported results. Values mirror src/common.py.
+experiment: esc50_frontend_comparison
+seed: 42
+
+data:
+  dataset: ESC-50            # Piczak 2015, 50 classes x 40 clips
+  split: official_5fold      # folds given by meta/esc50.csv
+  val_fraction_within_train: 0.2   # pool.sample(frac=0.8, random_state=42) then 80/20
+  normalization: mean_std_from_train_split_only
+  augmentation: none         # deliberate: the front-end must be the only variable
+
+frontends:
+  log_mel:
+    sr: 22050
+    n_fft: 1024
+    hop_length: 512
+    n_mels: 128
+    shape: [1, 128, 216]
+  mfcc:
+    sr: 22050
+    n_fft: 1024
+    hop_length: 512
+    n_mfcc: 40
+    shape: [1, 40, 216]
+  yamnet:
+    embedding_dim: 1024
+    frozen: true
+
+model:
+  name: SmallCNN
+  blocks: [64, 128, 256]     # conv3x3 -> BN -> ReLU -> MaxPool(2)
+  head: global_average_pooling + linear(256 -> 50)
+  parameters: 383410
+
+training:
+  optimizer: Adam
+  lr: 0.001
+  batch_size: 32
+  max_epochs: 30
+  early_stopping:
+    monitor: val_loss
+    patience: 5
+  loss: cross_entropy
+  device: auto               # cuda if available, else cpu
+
+evaluation:
+  primary_metric: accuracy
+  secondary_metrics: [macro_f1_pooled, ece_10bins, per_class_f1]
+  statistical_test: paired two-sided t-test over five folds
+  cost: {params: 383410, mflops_mel: 2070, mflops_mfcc: 647, latency_ms_mel: 13.5, latency_ms_mfcc: 4.1}
+
+perturbation:
+  noise:
+    type: white_gaussian
+    snr_db: [10, 0, -5]
+    scaling: sqrt(P_signal / 10^(SNR/10) / P_noise)
+    seed: 42
+  reverb:
+    type: synthetic_exponential
+    length_s: 0.4
+    decay: 2.2
+    normalization: unit_energy
+    seed: 42

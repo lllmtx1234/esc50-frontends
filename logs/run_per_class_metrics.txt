@@ -1,0 +1,75 @@
+=== 逐类 F1（50 类，MFCC-CNN 五折汇总）===
+category                 prec    rec     f1   TP support
+airplane                40.0%  35.0%  37.3%   14      40
+breathing               42.9%  37.5%  40.0%   15      40
+brushing_teeth          69.6%  80.0%  74.4%   32      40
+can_opening             41.5%  67.5%  51.4%   27      40
+car_horn                30.0%  52.5%  38.2%   21      40
+cat                     25.7%  22.5%  24.0%    9      40
+chainsaw                50.0%  80.0%  61.5%   32      40
+chirping_birds          71.4%  50.0%  58.8%   20      40
+church_bells            77.4%  60.0%  67.6%   24      40
+clapping                58.3%  70.0%  63.6%   28      40
+clock_alarm             82.9%  85.0%  84.0%   34      40
+clock_tick              47.7%  52.5%  50.0%   21      40
+coughing                64.0%  40.0%  49.2%   16      40
+cow                     47.5%  47.5%  47.5%   19      40
+crackling_fire          72.2%  65.0%  68.4%   26      40
+crickets                69.4%  62.5%  65.8%   25      40
+crow                    60.0%  60.0%  60.0%   24      40
+crying_baby             64.3%  67.5%  65.9%   27      40
+dog                     71.4%  62.5%  66.7%   25      40
+door_wood_creaks        16.0%  20.0%  17.8%    8      40
+door_wood_knock         68.4%  97.5%  80.4%   39      40
+drinking_sipping        50.0%  27.5%  35.5%   11      40
+engine                  69.2%  22.5%  34.0%    9      40
+fireworks               44.9%  55.0%  49.4%   22      40
+footsteps               50.0%  50.0%  50.0%   20      40
+frog                    74.1%  50.0%  59.7%   20      40
+glass_breaking          56.1%  80.0%  66.0%   32      40
+hand_saw                84.2%  80.0%  82.1%   32      40
+helicopter              39.1%  22.5%  28.6%    9      40
+hen                     59.4%  47.5%  52.8%   19      40
+insects                 52.2%  30.0%  38.1%   12      40
+keyboard_typing         66.7%  60.0%  63.2%   24      40
+laughing                43.8%  35.0%  38.9%   14      40
+mouse_click             60.7%  42.5%  50.0%   17      40
+pig                     79.2%  47.5%  59.4%   19      40
+pouring_water           79.2%  95.0%  86.4%   38      40
+rain                    50.0%  82.5%  62.3%   33      40
+rooster                 53.8%  70.0%  60.9%   28      40
+sea_waves               70.8%  42.5%  53.1%   17      40
+sheep                   55.6%  50.0%  52.6%   20      40
+siren                   66.7%  60.0%  63.2%   24      40
+sneezing                45.5%  75.0%  56.6%   30      40
+snoring                 55.8%  60.0%  57.8%   24      40
+thunderstorm            53.2%  82.5%  64.7%   33      40
+toilet_flush            77.8%  70.0%  73.7%   28      40
+train                   53.1%  65.0%  58.4%   26      40
+vacuum_cleaner          59.3%  40.0%  47.8%   16      40
+washing_machine         31.8%  35.0%  33.3%   14      40
+water_drops             33.3%  37.5%  35.3%   15      40
+wind                    52.6%  25.0%  33.9%   10      40
+
+Macro-F1 (50 类平均): 54.4%
+ECE（期望校准误差, 10 bins）: 2.93%
+
+=== 安全相关类别单独报告（养老场景亮点）===
+category                 prec    rec     f1
+clock_alarm             82.9%  85.0%  84.0%
+coughing                64.0%  40.0%  49.2%
+dog                     71.4%  62.5%  66.7%
+footsteps               50.0%  50.0%  50.0%
+glass_breaking          56.1%  80.0%  66.0%
+siren                   66.7%  60.0%  63.2%
+
+=== 最易混淆的类别对（真类 -> 被误认为）Top 8 ===
+  coughing -> sneezing  （16 次）
+  sea_waves -> rain  （12 次）
+  vacuum_cleaner -> chainsaw  （10 次）
+  cow -> car_horn  （8 次）
+  helicopter -> thunderstorm  （8 次）
+  wind -> airplane  （8 次）
+  breathing -> car_horn  （7 次）
+  chirping_birds -> crickets  （7 次）
+第16天完成！逐类 F1、安全类报告、混淆 Top 对、ECE 已生成。

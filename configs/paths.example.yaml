@@ -1,0 +1,4 @@
+# Copy to configs/paths.yaml only if you prefer a config file over the environment
+# variable. The scripts read CPS_BASE (env var) and fall back to <repo>/data.
+data_root: ../data
+output_root: ../results

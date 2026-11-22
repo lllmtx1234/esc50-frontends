@@ -1,0 +1,10 @@
+=== 模型成本（SmallCNN，mel 与 MFCC 共用同一架构）===
+参数量: 383,410（0.38 M）
+估算 FLOPs（单 clip 前向）: 2070.3 MFLOPs（Conv2d/Linear 累加，BN/ReLU/Pool 忽略）
+
+=== 每 clip 推理耗时（CPU, batch=1, fold-1 测试折 400 条, warmup 后实测）===
+[mel] 平均 13.51 ms / clip
+[mfcc] 平均 4.05 ms / clip
+
+说明：mel 输入 (1,128,216) 空间维度大于 MFCC (1,40,216)，前两层卷积计算量略高，如实报告。
+第17天完成！参数量、估算 FLOPs、每 clip 推理毫秒数已生成。
