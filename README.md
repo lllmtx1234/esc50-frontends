@@ -52,12 +52,13 @@ cps5801-esc50-frontends/
 │   └── README.md              how to obtain ESC-50 and lay out the feature cache
 ├── src/
 │   ├── common.py              paths, seeds, front-end and perturbation constants
-│   ├── 01_data/               split_folds, build_mel_mfcc, build_yamnet, build_us8k_features, dataset, test_dataset, feature_demo
+│   ├── 01_data/               split_folds, build_mel_mfcc, build_yamnet, build_us8k_features, build_dimatch_features, dataset, test_dataset, feature_demo
 │   ├── 02_model/              cnn.py (SmallCNN), train_fold.py, baselines.py
-│   ├── 03_fivefold/           fivefold_cnn.py, fivefold_yamnet.py, multiseed_cnn.py, augment_cnn.py, us8k_cnn.py
+│   ├── 03_fivefold/           fivefold_cnn.py, fivefold_yamnet.py, multiseed_cnn.py, augment_cnn.py, dimmatch_cnn.py, us8k_cnn.py, us8k_multiseed_cnn.py
 │   ├── 04_analysis/           learning_curve, diagnose_folds, probe_mfcc, per_class_metrics, cost_profile
-│   ├── 05_perturbation/       robustness_mel.py, robustness_mfcc.py
-│   ├── 06_metrics_figures/    final_metrics.py, make_results_csv.py, plot_progress.py, plot_robustness.py, multiseed_stats.py, augment_stats.py, us8k_stats.py
+│   ├── 05_perturbation/       robustness_mel.py, robustness_mfcc.py, robustness_snr_sweep.py
+│   ├── 06_metrics_figures/    final_metrics.py, make_results_csv.py, plot_progress.py, plot_robustness.py, multiseed_stats.py, augment_stats.py, us8k_stats.py, us8k_multiseed_stats.py, dimmatch_stats.py, holm_correction.py, calibration_analysis.py, cost_profile.py, plot_robustness_snr.py
+│   ├── 07_stage3/             multi-seed/augmentation/dimension/calibration scans, per-fold probability extraction and dimension-curve plotting
 │   └── legacy/                early exploration + the failed TF-YAMNet attempt (provenance only)
 ├── scripts/                   one-command chains + environment recorder
 ├── results/                   metrics, tidy CSVs, checkpoints, per-fold probabilities
@@ -180,6 +181,11 @@ python src/06_metrics_figures/final_metrics.py report    # tables + Figures 1-3 
 python src/06_metrics_figures/make_results_csv.py        # -> results/summary.csv, per_fold.csv
 python src/06_metrics_figures/plot_robustness.py         # Figure 4
 python src/06_metrics_figures/us8k_stats.py             # Stage 3: US8K summary + paired test + cross-dataset check
+python src/06_metrics_figures/multiseed_stats.py         # multi-seed paired comparison + Nadeau-Bengio correction
+python src/06_metrics_figures/augment_stats.py           # augmentation paired comparison
+python src/06_metrics_figures/dimmatch_stats.py          # factorial dimensionality sweep + Holm adjustment
+python src/06_metrics_figures/calibration_analysis.py    # ECE / Brier / MCE + temperature scaling
+python src/07_stage3/dimcurve_plot.py                    # dimension-curve figure (DIMCURVE_CSV / FIG_DIR optional)
 ```
 
 Metrics: per-fold accuracy, pooled Macro-F1 over the 2000 test predictions,
