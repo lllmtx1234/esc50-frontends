@@ -53,7 +53,8 @@ test_loader  = DataLoader(FeatureDS(stems(test_df), test_df.y.tolist()), batch_s
 mean = np.mean([np.load(os.path.join(FEAT_DIR, s+".npy")) for s in stems(tr_df)])
 std  = np.std([np.load(os.path.join(FEAT_DIR, s+".npy")) for s in stems(tr_df)]) + 1e-6
 
-device = "cpu"
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+print("训练设备:", device)
 model = SmallCNN(50).to(device)
 opt = torch.optim.Adam(model.parameters(), lr=1e-3)
 loss_fn = nn.CrossEntropyLoss()
@@ -62,6 +63,7 @@ best_val, bad, best_state = 1e9, 0, None
 for epoch in range(1, 31):
     model.train()
     for xb, yb in train_loader:
+        xb, yb = xb.to(device), yb.to(device)
         xb = (xb - mean) / std
         opt.zero_grad()
         loss = loss_fn(model(xb), yb)
@@ -70,6 +72,7 @@ for epoch in range(1, 31):
     model.eval(); vloss, n = 0, 0
     with torch.no_grad():
         for xb, yb in val_loader:
+            xb, yb = xb.to(device), yb.to(device)
             xb = (xb - mean) / std
             vloss += loss_fn(model(xb), yb).item() * len(yb); n += len(yb)
     vloss /= n
@@ -86,6 +89,7 @@ model.load_state_dict(best_state)
 model.eval(); correct, total = 0, 0
 with torch.no_grad():
     for xb, yb in test_loader:
+        xb, yb = xb.to(device), yb.to(device)
         xb = (xb - mean) / std
         pred = model(xb).argmax(1)
         correct += (pred == yb).sum().item(); total += len(yb)

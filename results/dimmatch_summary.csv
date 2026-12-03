@@ -1,0 +1,4 @@
+feat,n_seeds,n_runs,acc_mean,acc_sd,f1_mean,f1_sd,ece_mean,ece_sd,train_min_mean,peak_mem_mb_mean
+mel40,3,15,61.15,2.26,59.56,2.33,7.0,1.38,1.54,406.3
+dct128,3,15,53.38,4.57,50.59,4.29,8.57,2.48,6.1,1194.1
+pca_mel40,3,15,54.05,5.04,52.06,5.05,8.13,3.01,1.79,406.1

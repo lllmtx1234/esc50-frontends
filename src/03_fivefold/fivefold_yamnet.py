@@ -17,6 +17,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from common import BASE, REPO, OUT, add_model_path  # noqa: E402
 import os, numpy as np, pandas as pd, torch, torch.nn as nn
 from torch.utils.data import Dataset, DataLoader
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+print("训练设备:", device)
 META = os.path.join(BASE, "ESC-50-master", "meta", "esc50.csv")
 BATCH, LR, MAX_EPOCH, PATIENCE = 32, 1e-3, 30, 5
 
@@ -64,18 +66,20 @@ def run_yamnet_fold(fold, log):
     val_loader   = DataLoader(EmbedDS(YAM_DIR, val_df), batch_size=64)
     test_loader  = DataLoader(EmbedDS(YAM_DIR, test_df), batch_size=64)
     torch.manual_seed(42)
-    model = MLPHead(1024)
+    model = MLPHead(1024).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=LR)
     loss_fn = nn.CrossEntropyLoss()
     best_val, bad, best_state = 1e9, 0, None
     for epoch in range(1, MAX_EPOCH + 1):
         model.train()
         for xb, yb in train_loader:
+            xb, yb = xb.to(device), yb.to(device)
             opt.zero_grad()
             loss_fn(model(xb), yb).backward(); opt.step()
         model.eval(); vloss, n = 0, 0
         with torch.no_grad():
             for xb, yb in val_loader:
+                xb, yb = xb.to(device), yb.to(device)
                 vloss += loss_fn(model(xb), yb).item() * len(yb); n += len(yb)
         vloss /= n
         if vloss < best_val:
@@ -89,6 +93,7 @@ def run_yamnet_fold(fold, log):
     model.eval(); correct, total = 0, 0
     with torch.no_grad():
         for xb, yb in test_loader:
+            xb, yb = xb.to(device), yb.to(device)
             correct += (model(xb).argmax(1) == yb).sum().item(); total += len(yb)
     acc = correct / total
     line = f"YAMNet fold{fold} 测试准确率: {acc*100:.1f}%"

@@ -44,3 +44,34 @@ setx CPS_BASE "D:\absolute\path\to\data"   # Windows, then open a new shell
 ```
 
 Without `CPS_BASE`, the scripts use `<repo>/data`.
+
+## 5. Get UrbanSound8K (Stage 3 cross-dataset check)
+
+US8K contains 8,732 excerpts, 10 folds, 10 classes; clips are ≤4 s and their
+original sample rate / channel / bit depth vary, so the loader resamples to
+22050 Hz mono. Obtain it from one of:
+
+- Official page (browser form or the `soundata` package):
+  https://urbansounddataset.weebly.com/urbansound8k.html
+- Kaggle mirror (requires a Kaggle account): `chrisfilo/urbansound8k`
+
+Expected layout under the same `CPS_BASE` folder:
+
+```
+data/
+├── UrbanSound8K/
+│   ├── metadata/UrbanSound8K.csv   # slice_file_name, fold, classID, class, ...
+│   └── audio/fold1 ... fold10/*.wav
+└── features_us8k/                  # created by the Stage 3 feature script
+    ├── mel/<stem>.npy              # 128 x 216 float32
+    └── mfcc/<stem>.npy             # 40  x 216 float32
+```
+
+Build the US8K cache after the audio is in place:
+
+```bash
+python src/01_data/build_us8k_features.py
+```
+
+The time axis is padded / truncated to 216 frames to match the ESC-50 cache;
+the frequency bands and front-end parameters are identical to the ESC-50 run.

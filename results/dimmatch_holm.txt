@@ -1,0 +1,31 @@
+Stage 2 · Holm step-down 校正（族 = 5 配对 × 2 指标 = 10 检验, α=0.05）
+
+  NB 校正因子 1/(k·r)+n_test/n_train = 1/(5×3)+400/1280；Holm 输入为 NB 校正 p。
+
+【Accuracy】
+  mel-40 − mel-128           Δ +8.58 (d +2.30)  p_NB=0.0022  p_Holm=0.0198  [显著]
+  pca-mel-40 − mel-40        Δ -7.10 (d -1.64)  p_NB=0.0184  p_Holm=0.1288  [趋势/不显著]
+  mel-40 − mfcc-40           Δ +5.43 (d +1.31)  p_NB=0.0521  p_Holm=0.2605  [趋势/不显著]
+  dct-128 − mel-128          Δ +0.82 (d +0.14)  p_NB=0.8198  p_Holm=1.0000  [趋势/不显著]
+  pca-mel-40 − mfcc-40       Δ -1.67 (d -0.39)  p_NB=0.5396  p_Holm=1.0000  [趋势/不显著]
+
+【Macro-F1】
+  mel-40 − mel-128           Δ +9.38 (d +2.63)  p_NB=0.0008  p_Holm=0.0080  [显著]
+  pca-mel-40 − mel-40        Δ -7.50 (d -1.74)  p_NB=0.0136  p_Holm=0.1088  [趋势/不显著]
+  mel-40 − mfcc-40           Δ +6.22 (d +1.49)  p_NB=0.0295  p_Holm=0.1770  [趋势/不显著]
+  dct-128 − mel-128          Δ +0.42 (d +0.07)  p_NB=0.9066  p_Holm=1.0000  [趋势/不显著]
+  pca-mel-40 − mfcc-40       Δ -1.28 (d -0.30)  p_NB=0.6352  p_Holm=1.0000  [趋势/不显著]
+
+敏感性对照（按指标分两族，各 5 检验）：
+  Accuracy    mel-40 − mel-128           p_NB=0.0022  p_Holm(族5)=0.0110
+  Accuracy    pca-mel-40 − mel-40        p_NB=0.0184  p_Holm(族5)=0.0736
+  Accuracy    mel-40 − mfcc-40           p_NB=0.0521  p_Holm(族5)=0.1563
+  Accuracy    dct-128 − mel-128          p_NB=0.8198  p_Holm(族5)=1.0000
+  Accuracy    pca-mel-40 − mfcc-40       p_NB=0.5396  p_Holm(族5)=1.0000
+  Macro-F1    mel-40 − mel-128           p_NB=0.0008  p_Holm(族5)=0.0040
+  Macro-F1    pca-mel-40 − mel-40        p_NB=0.0136  p_Holm(族5)=0.0544
+  Macro-F1    mel-40 − mfcc-40           p_NB=0.0295  p_Holm(族5)=0.0885
+  Macro-F1    dct-128 − mel-128          p_NB=0.9066  p_Holm(族5)=1.0000
+  Macro-F1    pca-mel-40 − mfcc-40       p_NB=0.6352  p_Holm(族5)=1.0000
+
+口径备注：非显著 ≠ 等价；n=15，小样本下仅达 Holm 显著才宣称组间差异。

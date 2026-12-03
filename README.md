@@ -52,12 +52,12 @@ cps5801-esc50-frontends/
 │   └── README.md              how to obtain ESC-50 and lay out the feature cache
 ├── src/
 │   ├── common.py              paths, seeds, front-end and perturbation constants
-│   ├── 01_data/               split_folds, build_mel_mfcc, build_yamnet, dataset, test_dataset, feature_demo
+│   ├── 01_data/               split_folds, build_mel_mfcc, build_yamnet, build_us8k_features, dataset, test_dataset, feature_demo
 │   ├── 02_model/              cnn.py (SmallCNN), train_fold.py, baselines.py
-│   ├── 03_fivefold/           fivefold_cnn.py, fivefold_yamnet.py
+│   ├── 03_fivefold/           fivefold_cnn.py, fivefold_yamnet.py, multiseed_cnn.py, augment_cnn.py, us8k_cnn.py
 │   ├── 04_analysis/           learning_curve, diagnose_folds, probe_mfcc, per_class_metrics, cost_profile
 │   ├── 05_perturbation/       robustness_mel.py, robustness_mfcc.py
-│   ├── 06_metrics_figures/    final_metrics.py, make_results_csv.py, plot_progress.py, plot_robustness.py
+│   ├── 06_metrics_figures/    final_metrics.py, make_results_csv.py, plot_progress.py, plot_robustness.py, multiseed_stats.py, augment_stats.py, us8k_stats.py
 │   └── legacy/                early exploration + the failed TF-YAMNet attempt (provenance only)
 ├── scripts/                   one-command chains + environment recorder
 ├── results/                   metrics, tidy CSVs, checkpoints, per-fold probabilities
@@ -165,6 +165,7 @@ python src/02_model/train_fold.py                                  # single fold
 python src/03_fivefold/fivefold_cnn.py                             # 5-fold, both front-ends
 python src/03_fivefold/fivefold_yamnet.py                          # frozen YAMNet + MLP head
 python src/02_model/baselines.py                                   # LR baselines (refit per fold)
+python src/03_fivefold/us8k_cnn.py                                  # Stage 3: US8K 10-fold, both front-ends
 ```
 
 ## 9. Evaluation
@@ -178,6 +179,7 @@ python src/06_metrics_figures/final_metrics.py yamnet
 python src/06_metrics_figures/final_metrics.py report    # tables + Figures 1-3 -> results/figs/, ~1 min
 python src/06_metrics_figures/make_results_csv.py        # -> results/summary.csv, per_fold.csv
 python src/06_metrics_figures/plot_robustness.py         # Figure 4
+python src/06_metrics_figures/us8k_stats.py             # Stage 3: US8K summary + paired test + cross-dataset check
 ```
 
 Metrics: per-fold accuracy, pooled Macro-F1 over the 2000 test predictions,

@@ -19,6 +19,17 @@ FEATURES = BASE / "features"
 ESC50 = BASE / "ESC-50-master"
 META = ESC50 / "meta" / "esc50.csv"
 AUDIO = ESC50 / "audio"
+
+# ---- UrbanSound8K (Stage 3 cross-dataset check) ---------------------------
+US8K = BASE / "UrbanSound8K"
+US8K_META = US8K / "metadata" / "UrbanSound8K.csv"
+US8K_AUDIO = US8K / "audio"
+US8K_FEATS = BASE / "features_us8k"
+US8K_N_CLASS = 10
+# Align the time axis to the ESC-50 cache so both front-ends keep the same
+# feature map size; shorter clips are zero-padded, longer ones truncated.
+US8K_TARGET_FRAMES = 216
+
 OUT = Path(os.environ.get("CPS_OUT", str(REPO / "results"))).resolve()
 
 # ---- fixed experimental protocol (report section 5; do not change silently) ----

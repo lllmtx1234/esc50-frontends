@@ -1,0 +1,16 @@
+增强 / 无增强对照结果（MFCC − mel）
+
+===== 增强条件：mixup =====
+  mel-CNN: Acc 53.7±0.5 | F1 50.8±0.7 | ECE 13.78  （clean Acc 51.6 / F1 49.1 / ECE 8.59；ΔAcc +2.1, ΔF1 +1.7, ΔECE +5.19）
+  mfcc-CNN: Acc 52.8±1.9 | F1 50.3±2.8 | ECE 10.15  （clean Acc 55.1 / F1 52.5 / ECE 2.93；ΔAcc -2.4, ΔF1 -2.2, ΔECE +7.22）
+  前端 Acc 差距（MFCC−mel）：clean +3.5 → mixup -1.0；增强后 mel 反超 MFCC（差距反转）
+
+===== 增强条件：specaug =====
+  mel-CNN: Acc 46.5±2.2 | F1 42.8±2.4 | ECE 6.81  （clean Acc 51.6 / F1 49.1 / ECE 8.59；ΔAcc -5.1, ΔF1 -6.3, ΔECE -1.78）
+  mfcc-CNN: Acc 53.6±2.1 | F1 51.0±1.6 | ECE 5.45  （clean Acc 55.1 / F1 52.5 / ECE 2.93；ΔAcc -1.5, ΔF1 -1.5, ΔECE +2.52）
+  前端 Acc 差距（MFCC−mel）：clean +3.5 → specaug +7.1；增强后前端差距由 +3.5 扩大至 +7.1（扩大 3.6 点）
+
+口径备注：
+  · 阶段 2 为趋势对照，5 折样本不做配对显著检验；Δ 为折级均值差，非显著结论。
+  · ECE clean 为 pooled 口径、增强为折级均值，仅看方向，不并列成严格可比数字。
+  · 增强只作用于训练集；验证集与测试集与 clean 完全一致。

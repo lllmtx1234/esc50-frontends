@@ -12,3 +12,7 @@ data/*
 *.h5
 *.wav
 results/curves/local_*
+
+# local baseline backup (S0.1), never commit to the anonymous repo
+backup/
+*.BACKUP_*.txt

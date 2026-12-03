@@ -30,7 +30,8 @@ BATCH, LR, MAX_EPOCH, PATIENCE = 32, 1e-3, 30, 5
 
 torch.manual_seed(42)  # 固定种子，保证可复现
 print("PyTorch 线程数:", torch.get_num_threads(), "| 是否检测到GPU:", torch.cuda.is_available())
-print("未检测到 GPU = 正在用 CPU 跑，属正常现象，慢慢等即可。")
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+print("训练设备:", device)
 
 meta = pd.read_csv(META)
 cats = sorted(meta["category"].unique())
@@ -61,18 +62,20 @@ def run_cnn(feat_dir, name):
     # 归一化：用全部训练集统计均值方差
     allx = np.stack([np.load(os.path.join(feat_dir, s + ".npy")) for s in stems(tr_df)])
     mean = float(allx.mean()); std = float(allx.std()) + 1e-6
-    model = SmallCNN(50)
+    model = SmallCNN(50).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=LR)
     loss_fn = nn.CrossEntropyLoss()
     best_val, bad, best_state = 1e9, 0, None
     for epoch in range(1, MAX_EPOCH + 1):
         model.train()
         for xb, yb in train_loader:
+            xb, yb = xb.to(device), yb.to(device)
             opt.zero_grad()
             loss_fn(model((xb - mean) / std), yb).backward(); opt.step()
         model.eval(); vloss, n = 0, 0
         with torch.no_grad():
             for xb, yb in val_loader:
+                xb, yb = xb.to(device), yb.to(device)
                 vloss += loss_fn(model((xb - mean) / std), yb).item() * len(yb); n += len(yb)
         vloss /= n
         if vloss < best_val:
@@ -85,6 +88,7 @@ def run_cnn(feat_dir, name):
     model.eval(); correct, total = 0, 0
     with torch.no_grad():
         for xb, yb in test_loader:
+            xb, yb = xb.to(device), yb.to(device)
             correct += (model((xb - mean) / std).argmax(1) == yb).sum().item(); total += len(yb)
     print(f"[{name}] 测试准确率: {correct/total*100:.1f}%")
     return correct / total

@@ -1,0 +1,42 @@
+R5 完整 SNR 鲁棒性扫描（mel / MFCC，五折均值±总体 SD）
+
+== mel ==
+  clean      52.6% ± 2.6%  (n=5)
+  snr20dB    29.9% ± 1.4%  (n=5)
+  snr10dB    12.1% ± 2.1%  (n=5)
+  snr5dB     6.0% ± 1.8%  (n=5)
+  snr0dB     3.1% ± 1.1%  (n=5)
+  snr-5dB    2.1% ± 0.1%  (n=5)
+  snr-10dB   2.0% ± 0.0%  (n=5)
+  snr-20dB   2.0% ± 0.0%  (n=5)
+  rir        24.8% ± 3.7%  (n=5)
+  ΔAcc snr20dB    -22.7 pp (clean 52.6% -> 29.9%)
+  ΔAcc snr10dB    -40.5 pp (clean 52.6% -> 12.1%)
+  ΔAcc snr5dB     -46.6 pp (clean 52.6% -> 6.0%)
+  ΔAcc snr0dB     -49.5 pp (clean 52.6% -> 3.1%)
+  ΔAcc snr-5dB    -50.5 pp (clean 52.6% -> 2.1%)
+  ΔAcc snr-10dB   -50.6 pp (clean 52.6% -> 2.0%)
+  ΔAcc snr-20dB   -50.6 pp (clean 52.6% -> 2.0%)
+  ΔAcc rir        -27.9 pp (clean 52.6% -> 24.8%)
+
+== mfcc ==
+  clean      55.8% ± 5.1%  (n=5)
+  snr20dB    35.3% ± 4.9%  (n=5)
+  snr10dB    16.8% ± 3.6%  (n=5)
+  snr5dB     8.8% ± 2.8%  (n=5)
+  snr0dB     4.7% ± 1.2%  (n=5)
+  snr-5dB    2.4% ± 0.6%  (n=5)
+  snr-10dB   2.2% ± 0.5%  (n=5)
+  snr-20dB   1.4% ± 0.9%  (n=5)
+  rir        29.9% ± 3.9%  (n=5)
+  ΔAcc snr20dB    -20.5 pp (clean 55.8% -> 35.3%)
+  ΔAcc snr10dB    -39.0 pp (clean 55.8% -> 16.8%)
+  ΔAcc snr5dB     -46.9 pp (clean 55.8% -> 8.8%)
+  ΔAcc snr0dB     -51.1 pp (clean 55.8% -> 4.7%)
+  ΔAcc snr-5dB    -53.4 pp (clean 55.8% -> 2.4%)
+  ΔAcc snr-10dB   -53.5 pp (clean 55.8% -> 2.2%)
+  ΔAcc snr-20dB   -54.3 pp (clean 55.8% -> 1.4%)
+  ΔAcc rir        -25.9 pp (clean 55.8% -> 29.9%)
+
+口径备注：噪声按每条音频自身功率定标，generator seed=42 固定；同一声学 realization 跨 SNR 档只变幅度；
+噪声/RIR 仅作用于测试集，训练保持干净；SD 为五折总体口径（除以 n）。

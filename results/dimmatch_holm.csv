@@ -1,0 +1,11 @@
+metric,pair,n,mean_diff,cohen_d,p_nb,p_holm,reject_holm
+Accuracy,mel-40 − mel-128,15,8.58,2.3,0.0022,0.0198,True
+Accuracy,pca-mel-40 − mel-40,15,-7.1,-1.64,0.0184,0.1288,False
+Accuracy,mel-40 − mfcc-40,15,5.43,1.31,0.0521,0.2605,False
+Accuracy,dct-128 − mel-128,15,0.82,0.14,0.8198,1.0,False
+Accuracy,pca-mel-40 − mfcc-40,15,-1.67,-0.39,0.5396,1.0,False
+Macro-F1,mel-40 − mel-128,15,9.38,2.63,0.0008,0.008,True
+Macro-F1,pca-mel-40 − mel-40,15,-7.5,-1.74,0.0136,0.1088,False
+Macro-F1,mel-40 − mfcc-40,15,6.22,1.49,0.0295,0.177,False
+Macro-F1,dct-128 − mel-128,15,0.42,0.07,0.9066,1.0,False
+Macro-F1,pca-mel-40 − mfcc-40,15,-1.28,-0.3,0.6352,1.0,False

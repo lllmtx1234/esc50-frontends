@@ -57,6 +57,9 @@ from torch.utils.data import Dataset, DataLoader
 add_model_path()
 from cnn import SmallCNN  # noqa: E402
 
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+print("训练设备:", device)
+
 # ---------- 数据 ----------
 meta = pd.read_csv(META)
 cats = sorted(meta["category"].unique())
@@ -124,6 +127,7 @@ def _epoch_pass(model, loader, loss_fn, norm=None, train=False, opt=None):
     ctx = torch.enable_grad() if train else torch.no_grad()
     with ctx:
         for xb, yb in loader:
+            xb, yb = xb.to(device), yb.to(device)
             if norm is not None:
                 xb = (xb - norm[0]) / norm[1]
             if train:
@@ -167,10 +171,11 @@ def predict(model, loader, norm=None):
     labs, probs = [], []
     with torch.no_grad():
         for xb, yb in loader:
+            xb, yb = xb.to(device), yb.to(device)
             if norm is not None:
                 xb = (xb - norm[0]) / norm[1]
-            probs.append(torch.softmax(model(xb), 1).numpy())
-            labs.append(yb.numpy())
+            probs.append(torch.softmax(model(xb), 1).cpu().numpy())
+            labs.append(yb.cpu().numpy())
     return np.concatenate(labs), np.concatenate(probs)
 
 
@@ -256,7 +261,7 @@ def run_cnn_fold(feat, fold, force=False):
     allx = np.stack([np.load(os.path.join(feat_dir, s + ".npy")) for s in stems(tr_df)])
     mean, std = float(allx.mean()), float(allx.std()) + 1e-6
     torch.manual_seed(SEED)
-    model = SmallCNN(N_CLASS)
+    model = SmallCNN(N_CLASS).to(device)
     hist, best_state, best_epoch = fit_torch(model, tr_loader, va_loader, norm=(mean, std))
     model.load_state_dict(best_state)
     labels, probs = predict(model, te_loader, norm=(mean, std))
@@ -281,7 +286,7 @@ def run_yamnet_fold(fold, force=False):
     te_loader = DataLoader(EmbedDS(feat_dir, test_df), batch_size=64)
     in_dim = int(np.load(os.path.join(feat_dir, stems(test_df)[0] + ".npy")).ravel().shape[0])
     torch.manual_seed(SEED)
-    model = MLPHead(in_dim, N_CLASS)
+    model = MLPHead(in_dim, N_CLASS).to(device)
     hist, best_state, best_epoch = fit_torch(model, tr_loader, va_loader, norm=None)
     model.load_state_dict(best_state)
     labels, probs = predict(model, te_loader, norm=None)

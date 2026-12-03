@@ -21,6 +21,8 @@ from torch.utils.data import Dataset, DataLoader
 
 add_model_path()
 from cnn import SmallCNN
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+print("训练设备:", device)
 META = os.path.join(BASE, "ESC-50-master", "meta", "esc50.csv")
 FEAT = "mfcc"   # 简单版只跑最强特征；优化版再补 mel 对比
 BATCH, LR, MAX_EPOCH, PATIENCE = 32, 1e-3, 30, 5
@@ -59,18 +61,20 @@ def train_and_collect(fold, log):
     allx = np.stack([np.load(os.path.join(feat_dir, s + ".npy")) for s in stems(tr_df)])
     mean = float(allx.mean()); std = float(allx.std()) + 1e-6
     torch.manual_seed(42)
-    model = SmallCNN(50)
+    model = SmallCNN(50).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=LR)
     loss_fn = nn.CrossEntropyLoss()
     best_val, bad, best_state = 1e9, 0, None
     for epoch in range(1, MAX_EPOCH + 1):
         model.train()
         for xb, yb in train_loader:
+            xb, yb = xb.to(device), yb.to(device)
             opt.zero_grad()
             loss_fn(model((xb - mean) / std), yb).backward(); opt.step()
         model.eval(); vloss, n = 0, 0
         with torch.no_grad():
             for xb, yb in val_loader:
+                xb, yb = xb.to(device), yb.to(device)
                 vloss += loss_fn(model((xb - mean) / std), yb).item() * len(yb); n += len(yb)
         vloss /= n
         if vloss < best_val:
@@ -85,8 +89,9 @@ def train_and_collect(fold, log):
     labels, probs = [], []
     with torch.no_grad():
         for xb, yb in test_loader:
-            probs.append(torch.softmax(model((xb - mean) / std), 1).numpy())
-            labels.append(yb.numpy())
+            xb, yb = xb.to(device), yb.to(device)
+            probs.append(torch.softmax(model((xb - mean) / std), 1).cpu().numpy())
+            labels.append(yb.cpu().numpy())
     labels = np.concatenate(labels); probs = np.concatenate(probs)
     acc = float((probs.argmax(1) == labels).mean())
     line = f"[MFCC] fold{fold} 测试准确率: {acc*100:.1f}%"

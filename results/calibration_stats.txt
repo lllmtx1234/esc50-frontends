@@ -1,0 +1,14 @@
+R6 校准分析（五折 pooled，2000 条/前端；温度缩放在验证折拟合）
+
+== log-mel-CNN ==
+  未校准: ECE 6.36%  Brier 0.6357  MCE 10.98%
+  温度 T=0.896 后: ECE 4.25%  Brier 0.6308  MCE 9.39%
+
+== MFCC-CNN ==
+  未校准: ECE 4.94%  Brier 0.5981  MCE 11.29%
+  温度 T=0.886 后: ECE 3.36%  Brier 0.5953  MCE 7.33%
+
+可靠性图已存: results/figs/reliability.png
+
+口径备注：ECE/MCE 为 10 分箱 pooled（五折合并）；Brier 为多分类均方概率误差；
+温度 T 在验证折（每折 20% 训练池）上以 NLL 拟合，测试折不参与温度选择。
