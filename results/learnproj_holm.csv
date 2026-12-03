@@ -1,0 +1,7 @@
+metric,pair,n,mean_diff,cohen_d,p_nb,p_holm,reject_holm
+Accuracy,mel-40 − linproj-40,15,14.32,3.81,2.396e-05,7.187e-05,True
+Accuracy,pca-mel-40 − linproj-40,15,7.22,1.69,0.01587,0.03173,True
+Accuracy,mfcc-40 − linproj-40,15,8.88,1.49,0.02953,0.02953,True
+Macro-F1,mel-40 − linproj-40,15,15.11,3.88,1.948e-05,5.843e-05,True
+Macro-F1,pca-mel-40 − linproj-40,15,7.61,1.62,0.01974,0.03949,True
+Macro-F1,mfcc-40 − linproj-40,15,8.89,1.43,0.03535,0.03535,True

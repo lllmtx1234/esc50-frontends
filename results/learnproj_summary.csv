@@ -1,0 +1,5 @@
+feat,label,dim,kind,n_runs,acc_mean,acc_sd,f1_mean,f1_sd,ece_mean,ece_kind,train_min_mean,peak_mem_mb_mean
+mel40,mel-40,40,hand-crafted mel,15,61.15,2.26,59.56,2.33,7.0,foldmean,1.54,406.3
+pca_mel40,pca-mel-40,40,unsupervised PCA,15,54.05,5.04,52.06,5.05,8.13,foldmean,1.79,406.1
+mfcc40,mfcc-40,40,truncated DCT,15,55.72,4.66,53.34,4.68,2.93,pooled,1.73,405.2
+linproj40,linproj-40,40,learned linear map,15,46.83,4.28,44.45,4.36,8.5,foldmean,2.4,408.6

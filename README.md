@@ -40,7 +40,7 @@ reverberation (−24.1 pp vs −26.7 pp); log-mel is markedly worse calibrated
 ## 2. Repository structure
 
 ```
-cps5801-esc50-frontends/
+esc50-frontends/
 ├── README.md                  this file
 ├── requirements.txt           dependency bounds (exact env: logs/env.txt)
 ├── LICENSE                    MIT
@@ -53,12 +53,12 @@ cps5801-esc50-frontends/
 ├── src/
 │   ├── common.py              paths, seeds, front-end and perturbation constants
 │   ├── 01_data/               split_folds, build_mel_mfcc, build_yamnet, build_us8k_features, build_dimatch_features, dataset, test_dataset, feature_demo
-│   ├── 02_model/              cnn.py (SmallCNN), train_fold.py, baselines.py
-│   ├── 03_fivefold/           fivefold_cnn.py, fivefold_yamnet.py, multiseed_cnn.py, augment_cnn.py, dimmatch_cnn.py, us8k_cnn.py, us8k_multiseed_cnn.py
+│   ├── 02_model/              cnn.py (SmallCNN 383k, WideCNN ~1.50M), train_fold.py, baselines.py
+│   ├── 03_fivefold/           fivefold_cnn.py, fivefold_yamnet.py, multiseed_cnn.py, augment_cnn.py, dimmatch_cnn.py, learnproj_cnn.py, us8k_cnn.py, us8k_multiseed_cnn.py
 │   ├── 04_analysis/           learning_curve, diagnose_folds, probe_mfcc, per_class_metrics, cost_profile
 │   ├── 05_perturbation/       robustness_mel.py, robustness_mfcc.py, robustness_snr_sweep.py
-│   ├── 06_metrics_figures/    final_metrics.py, make_results_csv.py, plot_progress.py, plot_robustness.py, multiseed_stats.py, augment_stats.py, us8k_stats.py, us8k_multiseed_stats.py, dimmatch_stats.py, holm_correction.py, calibration_analysis.py, cost_profile.py, plot_robustness_snr.py
-│   ├── 07_stage3/             multi-seed/augmentation/dimension/calibration scans, per-fold probability extraction and dimension-curve plotting
+│   ├── 06_metrics_figures/    final_metrics.py, make_results_csv.py, plot_progress.py, plot_robustness.py, multiseed_stats.py, augment_stats.py, us8k_stats.py, us8k_multiseed_stats.py, dimmatch_stats.py, learnproj_stats.py, holm_correction.py, calibration_analysis.py, cost_profile.py, plot_robustness_snr.py
+│   ├── 07_stage3/             multi-seed/augmentation/dimension/capacity scans, per-fold probability extraction and dimension-curve plotting
 │   └── legacy/                early exploration + the failed TF-YAMNet attempt (provenance only)
 ├── scripts/                   one-command chains + environment recorder
 ├── results/                   metrics, tidy CSVs, checkpoints, per-fold probabilities
@@ -104,8 +104,8 @@ report, and the failed attempt is kept in `src/legacy/yamnet_tf_attempt.py`.
 ## 5. Installation
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/cps5801-esc50-frontends.git
-cd cps5801-esc50-frontends
+git clone https://github.com/YOUR-USERNAME/esc50-frontends.git
+cd esc50-frontends
 python -m pip install -r requirements.txt
 ```
 
@@ -167,6 +167,7 @@ python src/03_fivefold/fivefold_cnn.py                             # 5-fold, bot
 python src/03_fivefold/fivefold_yamnet.py                          # frozen YAMNet + MLP head
 python src/02_model/baselines.py                                   # LR baselines (refit per fold)
 python src/03_fivefold/us8k_cnn.py                                  # Stage 3: US8K 10-fold, both front-ends
+python src/03_fivefold/learnproj_cnn.py                            # learned linear projection 128->40, 3 seeds × 5 folds
 ```
 
 ## 9. Evaluation
@@ -184,8 +185,12 @@ python src/06_metrics_figures/us8k_stats.py             # Stage 3: US8K summary 
 python src/06_metrics_figures/multiseed_stats.py         # multi-seed paired comparison + Nadeau-Bengio correction
 python src/06_metrics_figures/augment_stats.py           # augmentation paired comparison
 python src/06_metrics_figures/dimmatch_stats.py          # factorial dimensionality sweep + Holm adjustment
+python src/06_metrics_figures/learnproj_stats.py       # learned linear projection vs PCA / mel-40 / mfcc-40, paired NB tests
 python src/06_metrics_figures/calibration_analysis.py    # ECE / Brier / MCE + temperature scaling
 python src/07_stage3/dimcurve_plot.py                    # dimension-curve figure (DIMCURVE_CSV / FIG_DIR optional)
+python src/07_stage3/capacity_sweep_cnn.py --smoke       # capacity sweep: one fold first to check peak memory
+python src/07_stage3/capacity_sweep_cnn.py               # WideCNN × mel-40/128 × 3 seeds × 5 folds = 30 runs
+python src/07_stage3/capacity_stats.py                    # capacity × dimension summary + paired NB-corrected tests
 ```
 
 Metrics: per-fold accuracy, pooled Macro-F1 over the 2000 test predictions,
@@ -244,7 +249,7 @@ probabilities are included, so all reported metrics are recomputable offline.
 ## 12. Minimum reproducibility check
 
 ```bash
-git clone <repo> && cd cps5801-esc50-frontends
+git clone <repo> && cd esc50-frontends
 pip install -r requirements.txt
 export CPS_BASE=/path/to/data          # ESC-50 + feature cache
 python src/06_metrics_figures/final_metrics.py perturb
